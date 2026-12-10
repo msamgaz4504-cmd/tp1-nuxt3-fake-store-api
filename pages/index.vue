@@ -23,13 +23,14 @@
       </div>
     </section>
 
+    <ClientOnly>
     <section class="container-shell pt-24 md:pt-28" aria-labelledby="category-title">
       <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
         <div><p class="eyebrow">Find your fit</p><h2 id="category-title" class="serif mt-2 text-5xl font-semibold text-[#103e2e] sm:text-6xl">Shop by category</h2></div>
         <NuxtLink to="/products" class="text-sm font-semibold text-[#103e2e] hover:underline">View all products <span aria-hidden="true">→</span></NuxtLink>
       </div>
       <p v-if="categoryError || productsError" class="text-sm text-red-700">Categories are unavailable right now. <button type="button" class="underline" @click="retry">Try again</button></p>
-      <div v-else-if="categoryStatus === 'pending' || productsStatus === 'pending'" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div v-else-if="categoryStatus === 'pending' || categoryStatus === 'idle' || productsStatus === 'pending' || productsStatus === 'idle'" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <div v-for="n in 4" :key="n" class="h-[310px] animate-pulse rounded-[1.25rem] bg-[#e9efe6]" />
       </div>
       <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,9 +52,10 @@
         <NuxtLink to="/products" class="text-sm font-semibold text-[#103e2e] hover:underline">Shop the collection <span aria-hidden="true">→</span></NuxtLink>
       </div>
       <p v-if="productsError" class="text-sm text-red-700">Products are unavailable right now. <button type="button" class="underline" @click="refreshProducts">Try again</button></p>
-      <div v-else-if="productsStatus === 'pending'" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><div v-for="n in 4" :key="n" class="h-[430px] animate-pulse rounded-[1.25rem] bg-[#e9efe6]" /></div>
+      <div v-else-if="productsStatus === 'pending' || productsStatus === 'idle'" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><div v-for="n in 4" :key="n" class="h-[430px] animate-pulse rounded-[1.25rem] bg-[#e9efe6]" /></div>
       <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><ProductCard v-for="product in featured" :key="product.id" :product="product" /></div>
     </section>
+    </ClientOnly>
 
     <section class="container-shell grid items-center gap-10 pt-28 md:grid-cols-2 lg:gap-20" aria-labelledby="story-title">
       <img :src="editorialImage" alt="Clothing displayed in a minimalist boutique" class="h-[390px] w-full rounded-[2rem] object-cover sm:h-[510px]" loading="lazy">

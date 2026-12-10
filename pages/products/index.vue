@@ -1,4 +1,5 @@
 <template>
+  <ClientOnly>
   <div class="container-shell pt-12 md:pt-16">
     <div class="max-w-3xl">
       <p class="eyebrow">The VERDÉ collection</p>
@@ -50,6 +51,8 @@
       <ProductCard v-for="product in filtered" :key="product.id" :product="product" />
     </div>
   </div>
+  <template #fallback><div class="container-shell min-h-[60vh] pt-16"><div class="h-16 w-1/2 animate-pulse rounded bg-[#e9efe6]" /></div></template>
+  </ClientOnly>
 </template>
 
 <script setup>
