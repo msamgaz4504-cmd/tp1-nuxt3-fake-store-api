@@ -10,7 +10,7 @@
 
 <script setup>
     definePageMeta({ layout: 'product' })
-    const { data: products } = await useFetch('https://fakestoreapi.com/products')
+    const { data: products } = await useFetch('https://fakestoreapi.com/products', { server: false })
 </script>
 
 <style scoped>

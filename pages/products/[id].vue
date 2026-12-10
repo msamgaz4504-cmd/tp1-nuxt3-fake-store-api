@@ -7,10 +7,7 @@
 <script setup>
     const route = useRoute()
     definePageMeta({ layout: 'product' })
-    const { data: product } = await useFetch(() => `https://fakestoreapi.com/products/${route.params.id}`)
-
-    if (!product.value)
-        throw createError({ statusCode: 404, statusMessage: 'Product does not exist', fatal: true })
+    const { data: product } = await useFetch(() => `https://fakestoreapi.com/products/${route.params.id}`, { server: false })
 </script>
 
 <style scoped>
